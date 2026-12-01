@@ -22,6 +22,10 @@ add_executable(Battle_for_the_Kingdom
         include/Map.h
         src/Obstacles.cpp
         include/Obstacles.h
+        src/Player.cpp
+        include/Player.h
+        src/PlayerManager.cpp
+        include/PlayerManager.h
         src/Warrior.cpp
         include/Warrior.h
         src/System.cpp
