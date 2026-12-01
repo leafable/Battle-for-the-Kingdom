@@ -38,7 +38,7 @@ class Character{
               double maxHealth, double regen, double attack, double defense, 
               double criticalAttackChance, double criticalAttack);
     Character()~;
-    virtual int getX();
+    int getX();
     int getY();
     int getMaxMovement();
     string getName();
@@ -60,7 +60,7 @@ class Character{
     void setCriticalAttackChance(double newCriticalAttackChance);
     void setCriticalAttack(double newCriticalAttack);
     void setAlive(bool alive);
-    void attack(Character& enemy);
+    virtual void attack(Character& enemy);
 }
 
 
