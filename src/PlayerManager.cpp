@@ -172,7 +172,7 @@ void PlayerManager::moveMenu(Player& player) {
         std::cin >> i;
     }
 
-    Character current = player.getCharacters()[i];
+    Character* current = player.getCharacters()[i].get();
 
     // if (turn%2 == 1) {
     //     current = p1.getCharacters()[i];
@@ -184,13 +184,13 @@ void PlayerManager::moveMenu(Player& player) {
     // }
 
 
-    string type = current.getType();
-    int steps = current.getSteps();
-    Point a = current.getPosition();
+    string type = current->getName();
+    int steps = current->getMaxMovement();
+    Point a = {current->getX(), current->getY()};
 
     int x = -1;
     int y = -1;
-    vector<vector<char>> grid;
+    vector<vector<char>> grid = getMap()
     bool pathExists = false;
     vector<Point> path;
 

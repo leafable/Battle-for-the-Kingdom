@@ -29,4 +29,5 @@ add_executable(Battle_for_the_Kingdom
         src/Warrior.cpp
         include/Warrior.h
         src/System.cpp
-        include/System.h)
+        include/System.h
+        include/Point.h)

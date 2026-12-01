@@ -14,14 +14,16 @@ class Player {
     Player(int playerId);
     int getId() const;
     void incrementTurn();
+
+    const std::vector<std::unique_ptr<Character>> &getCharacters() const;
+
     bool isAlive();
-    std::vector<Character>& getCharacters();
 
 
 
     private:
     int id;
-    std::vector<Character> c;
+    std::vector<std::unique_ptr<Character>> c;
     int turn;
     //bool lost;
 };
