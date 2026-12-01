@@ -145,7 +145,7 @@
         this->alive = alive;
     }
 
-    virtual void attack(Character& enemy){
+    virtual void hurt(Character& enemy){
         random_device rd;
         mt19937 gen(rd());
         uniform_int_distribution<> dist(0,1);
