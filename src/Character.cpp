@@ -113,7 +113,7 @@
             maxHealth = 0;
             currentHealth = 0;
             alive = false;
-        }else if(newCurrentHealth < currentHealth){
+        }else if(newMaxHealth < currentHealth){
             maxHealth = newMaxHealth;
             currentHealth = newMaxHealth;
         }else{
