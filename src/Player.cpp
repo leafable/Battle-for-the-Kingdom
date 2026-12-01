@@ -4,10 +4,17 @@
 
 #include "Player.h"
 
+#include "Archer.h"
+#include "Mage.h"
+#include "Warrior.h"
+
 Player::Player(int playerId) {
     id = playerId;
     turn = 0;
 
+    c.push_back(Archer(playerId));
+    c.push_back(Mage(playerId));
+    c.push_back(Warrior(playerId));
 }
 
 int Player::getId() const {
@@ -18,6 +25,6 @@ void Player::incrementTurn() {
     turn++;
 }
 
-std::vector<Character>& Player::getCharacters() {
+const std::vector<std::unique_ptr<Character>>& Player::getCharacters() const {
     return c;
 }
