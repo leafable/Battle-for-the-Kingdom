@@ -30,4 +30,5 @@ add_executable(Battle_for_the_Kingdom
         include/Warrior.h
         src/System.cpp
         include/System.h
-        include/Point.h)
+        include/Point.h
+        include/OutOfBoundsException.h)

@@ -7,22 +7,26 @@
 #include <random>
 #include "Obstacles.h"
 #include "Map.h"
+#include "PlayerManager.h"
 
 using namespace std;
 
 class System {
 private:
-    void printMap() const;
-public:
     mt19937 seed;
     static int randomSeed;
     static constexpr int defaultNumObstacles = 5;
 
-    Map map;
     Obstacles obstacles;
+    Map map;
+    PlayerManager players;
 
+    void printMap() const;
+public:
     System();
     void runProcess();
+    int getSelection(int min, int max);
+    int getSelection(int min, int max, const string &text, const string &error);
 };
 
 

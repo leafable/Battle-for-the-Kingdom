@@ -4,168 +4,151 @@
 
 #include "../include/Character.h"
 
-    Character::Character(){
-        x = 0;
-        y = 0;
-        name = "";
-        maxMovement = 2;
-        currentHealth = 100;
-        maxHealth = 100;
-        regen = 5;
-        attack = 20;
-        defense = 5;
-        criticalAttackChance = 0.05;
-        criticalAttack = 1.5;
-        alive = true;
+Character::Character() {
+    type = "";
+    maxMovement = 0;
+    maxHealth = 0;
+    currentHealth = maxHealth;
+    damage = 0;
+    range = 0;
+    playerID = 0;
+    alive = false;
+}
 
+Point Character::getCoords() const {
+    return coords;
+}
+
+void Character::setCoords(const Point &coords) {
+    this->coords = coords;
+}
+
+int Character::getMaxMovement() const {
+    return maxMovement;
+}
+
+string Character::getType() const {
+    return type;
+}
+
+double Character::getCurrentHealth() const {
+    return currentHealth;
+}
+
+double Character::getMaxHealth() const {
+    return maxHealth;
+}
+
+// double Character::getRegen(){
+//     return regen;
+// }
+
+int Character::getDamage() const {
+    return damage;
+}
+
+// double Character::getDefense(){
+//     return defense;
+// }
+
+// double Character::getCriticalAttackChance(){
+//     return criticalAttackChance;
+// }
+
+bool Character::getAlive() const {
+    return alive;
+}
+
+void Character::setCurrentHealth(const double newCurrentHealth) {
+    if (newCurrentHealth <= 0) {
+        currentHealth = 0;
+        alive = false;
+    } else if (newCurrentHealth >= maxHealth) {
+        currentHealth = maxHealth;
+    } else {
+        currentHealth = newCurrentHealth;
     }
+}
 
-    Character::Character(int x, int y, string name, int maxMovement, 
-                         double currentHealth, double maxHealth, double regen, 
-                         double attack, double defense, double criticalAttackChance, 
-                         double criticalAttack)
-    {
-        this->x = x;
-        this->y = y;
-        this->name = name;
-        this->maxMovement = maxMovement;
-        this->currentHealth = currentHealth;
-        this->maxHealth = maxHealth;
-        this->regen = regen;
-        this->attack = attack;
-        this->defense = defense;
-        this->criticalAttackChance = criticalAttackChance;
-        this->criticalAttack = criticalAttack;
-        alive = true;
+void Character::setMaxHealth(const double newMaxHealth) {
+    if (newMaxHealth <= 0) {
+        maxHealth = 0;
+        currentHealth = 0;
+        alive = false;
+    } else if (newMaxHealth < currentHealth) {
+        maxHealth = newMaxHealth;
+        currentHealth = newMaxHealth;
+    } else {
+        maxHealth = newMaxHealth;
     }
+}
 
-    Character::Character()~{}
+// void Character::setRegen(double newRegen){
+//     regen = newRegen;
+// }
 
-    int Character::getX(){
-        return x;
+// void Character::setDamage(double newAttack){
+//     damage = newAttack;
+// }
+
+// void Character::setDefense(double newDefense){
+//     defense = newDefense;
+// }
+
+// void Character::setCriticalAttackChance(double newCriticalAttackChance){
+//     criticalAttackChance = newCriticalAttackChance;
+// }
+
+// void Character::setCriticalDamage(double newCriticalAttack){
+//     criticalDamage = newCriticalAttack;
+// }
+
+void Character::setAlive(bool alive) {
+    this->alive = alive;
+}
+
+// void Character::hurt(Character& enemy){
+//     random_device rd;
+//     mt19937 gen(rd());
+//     uniform_int_distribution<> dist(0,1);
+//     double critChance = dist(gen);
+//     if(critChance <= criticalAttackChance){
+//         if(enemy.getDefense() >= (damage*criticalDamage)){
+//             cout << "0 damage done" << endl;
+//         }else{
+//             enemy.setCurrentHealth(enemy.getCurrentHealth() + enemy.getDefense()
+//                                    - (damage*criticalDamage));
+//             cout << ((damage*criticalDamage) - enemy.getDefense()) <<
+//                     " damage done" << endl;
+//         }
+//     }else{
+//         if(enemy.getDefense() >= damage){
+//             cout << "0 damage done" << endl;
+//         }else{
+//             enemy.setCurrentHealth(enemy.getCurrentHealth() + enemy.getDefense()
+//                                    - damage);
+//             cout << (damage - enemy.getDefense()) << " damage done" << endl;
+//         }
+//     }
+// }
+
+// const vector<unique_ptr<Character> > &Character::getCharacters() const {
+//     return characters;
+// }
+//
+// void Character::addCharacter(unique_ptr<Character> character) {
+//     characters.push_back(std::move(character));
+// }
+
+int Character::getPlayerId() const {
+    return playerID;
+}
+
+void Character::hurt(const int dmg) {
+    cout << "Your power shot hit Player " << getPlayerId() << "'s " << getType() << " and dealt " << dmg << " damage!" << endl;
+    setCurrentHealth(getCurrentHealth() - dmg > 0 ? getCurrentHealth() - dmg : 0);
+    if (getCurrentHealth() == 0) {
+        cout << "Player " << getPlayerId() << "'s " << getType() << " has been eliminated!" << endl;
+        setAlive(false);
     }
-
-    int Character::getY(){
-        return y;
-    }
-
-    int Character::getMaxMovement(){
-        return maxMovement;
-    }
-
-    string Character::getName(){
-        return name;
-    }
-
-    double Character::getCurrentHealth(){
-        return currentHealth;
-    }
-
-    double Character::getMaxHealth(){
-        return maxHealth;
-    }
-
-    double Character::getRegen(){
-        return regen;
-    }
-
-    double Character::getAttack(){
-        return attack;
-    }
-
-    double Character::getDefense(){
-        return defense;
-    }
-
-    double Character::getCriticalAttackChance(){
-        return criticalAttackChance;
-    }
-
-    double Character::getCriticalAttack(){
-        return criticalAttack;
-    }
-
-    bool Character::getAlive(){
-        return alive;
-    }
-
-    void Character::setX(int newX){
-        x = newX;
-    }
-
-    void Character::setY(int newY){
-        y = newY;
-    }
-
-    void Character::setCurrentHealth(double newCurrentHealth){
-        if(newCurrentHealth <= 0){
-            currentHealth = 0;
-            alive = false;
-        }else if(newCurrentHealth >= maxHealth){
-            currentHealth = maxHealth;
-        }else{
-            currentHealth = newCurrentHealth;
-        }
-    }
-
-    void Character::setMaxHealth(double newMaxHealth){
-        if(newMaxHealth <= 0){
-            maxHealth = 0;
-            currentHealth = 0;
-            alive = false;
-        }else if(newMaxHealth < currentHealth){
-            maxHealth = newMaxHealth;
-            currentHealth = newMaxHealth;
-        }else{
-            maxHealth = newMaxHealth;
-        }
-    }
-
-    void Character::setRegen(double newRegen){
-        regen = newRegen;
-    }
-
-    void Character::setAttack(double newAttack){
-        attack = newAttack;
-    }
-
-    void Character::setDefense(double newDefense){
-        defense = newDefense;
-    }
-
-    void Character::setCriticalAttackChance(double newCriticalAttackChance){
-        criticalAttackChance = newCriticalAttackChance;
-    }
-
-    void Character::setCriticalAttack(double newCriticalAttack){
-        criticalAttack = newCriticalAttack;
-    }
-
-    void Character::setAlive(bool alive){
-        this->alive = alive;
-    }
-
-    virtual void hurt(Character& enemy){
-        random_device rd;
-        mt19937 gen(rd());
-        uniform_int_distribution<> dist(0,1);
-        double critChance = dist(gen);
-        if(critChance <= criticalAttackChance){
-            if(enemy.getDefense() >= (attack*criticalAttack)){
-                cout << "0 damage done" << endl;
-            }else{
-                enemy.setCurrentHealth(enemy.getCurrentHealth() + enemy.getDefense()
-                                       - (attack*criticalAttack));
-                cout << ((attack*criticalAttack) - enemy.getDefense()) << 
-                        " damage done" << endl;
-            }
-        }else{
-            if(enemy.getDefense() >= attack){
-                cout << "0 damage done" << endl;
-            }else{
-                enemy.setCurrentHealth(enemy.getCurrentHealth() + enemy.getDefense()
-                                       - attack);
-                cout << (attack - enemy.getDefense()) << " damage done" << endl;
-            }
-        }
-    }
+}
