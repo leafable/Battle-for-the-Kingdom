@@ -3,15 +3,18 @@
 //
 
 #include "PlayerManager.h"
-
+#include <algorithm>
 #include <iostream>
-
+#include <queue>
+#include "Character.h"
 #include "Player.h"
+#include "Map.h"
 
 using namespace std;
 
-
-PlayerManager::PlayerManager() : p1(1), p2(2) {
+PlayerManager::PlayerManager() {
+    players.emplace_back(1);
+    players.emplace_back(2);
     win = false;
     turn = 0;
     p1Turn = true;
@@ -23,7 +26,7 @@ void PlayerManager::displayMoveMenu(Player& player) {
     std::cout << "0. Skip character movement " << std::endl;
 
     for (int i = 0; i < player.getCharacters().size(); ++i) {
-        std::cout << (i + 1) << ". " << player.getCharacters()[i]->name << std::endl;
+        std::cout << (i + 1) << ". " << player.getCharacters()[i]->getType() << std::endl;
     }
 
     // if (turn%2 == 1) {
@@ -40,13 +43,14 @@ void PlayerManager::displayMoveMenu(Player& player) {
 }
 
 void PlayerManager::displayMainMenu() {
-    std::cout << "Select one of the options below: " << std::endl;
-    std::cout << "1. Attack " << std::endl;
-    std::cout << "2. Special Ability " << std::endl;
-    std::cout << "3. Use Potion " << std::endl;
-    std::cout << "4. Transfer Item " << std::endl;
-    std::cout << "5. Defend " << std::endl;
-    std::cout << "6. Pass " << std::endl;
+    std::cout << "Choose an action: " << std::endl;
+    std::cout << "1. Move" << std::endl;
+    std::cout << "2. Attack " << std::endl;
+    std::cout << "3. Special Ability " << std::endl;
+    std::cout << "4. Use Potion " << std::endl;
+    std::cout << "5. Transfer Item " << std::endl;
+    std::cout << "6. Defend " << std::endl;
+    std::cout << "7. Pass " << std::endl;
     std::cout << "0. Quit " << std::endl;
 }
 
@@ -150,7 +154,7 @@ bool PlayerManager::validMoveThree(int xo, int yo, int x, int y) {
 }
 
 
-void PlayerManager::moveMenu(Player& player) {
+void PlayerManager::moveMenu(const Player &player, const Map &map) {
 
     //get initial user input
     int i;
@@ -184,24 +188,23 @@ void PlayerManager::moveMenu(Player& player) {
     // }
 
 
-    string type = current->getName();
+    string type = current->getType();
     int steps = current->getMaxMovement();
-    Point a = {current->getX(), current->getY()};
+    Point a = {current->getCoords().x, current->getCoords().y};
 
     int x = -1;
     int y = -1;
-    vector<vector<char>> grid = getMap()
+    vector<vector<char>> grid = map.getMap(players);
     bool pathExists = false;
     vector<Point> path;
 
 
-    while (!validPoint(x, y)) {}
-        {
+    do {
         std::cout << "Enter a valid x coordinate: " << std::endl;
         std::cin >> x;
         std::cout << "Enter a valid y coordinate: " << std::endl;
         std::cin >> y;
-    }
+    } while (!validPoint(x, y, map));
 
     Point b = Point{x, y};
 
@@ -211,7 +214,7 @@ void PlayerManager::moveMenu(Player& player) {
 
 
 
-    player.getCharacters()[i].move(b);
+    // player.getCharacters()[i].move(b);
 
     // if (i >= 0 && i <= num) {
     //     if (turn%2 == 1) {
@@ -247,7 +250,7 @@ void PlayerManager::attackMenu(Player& player) {
     int n = player.getCharacters().size();
 
     for (int i = 0; i < n; ++i) {
-        std::cout << (i + 1) << ". " << player.getCharacters()[i]->name << std::endl;
+        std::cout << (i + 1) << ". " << player.getCharacters()[i]->getType() << std::endl;
     }
 
     int j = -1;
@@ -266,24 +269,24 @@ void PlayerManager::attack(Player& player, int n) {
 
 }
 
-void PlayerManager::getPlayerInput() {
+void PlayerManager::getPlayerInput(const Map &map) {
 
     while (!win) {
         turn++;
 
-        Player currentPlayer;
+        Player* currentPlayer;
 
 
         if (turn%2 == 1) {
-            currentPlayer = p1;
+            currentPlayer = &players[0];
         }
         else {
-            currentPlayer = p2;
+            currentPlayer = &players[1];
         }
 
-        displayMoveMenu(currentPlayer);
+        displayMoveMenu(*currentPlayer);
 
-        moveMenu(currentPlayer);
+        moveMenu(*currentPlayer, map);
 
         displayMainMenu();
 
@@ -299,19 +302,19 @@ void PlayerManager::getPlayerInput() {
 
         switch (i) {
             case 1:
-                attackMenu(currentPlayer);
+                // attackMenu(currentPlayer);
                 break;
             case 2:
-                specialAbility(currentPlayer);
+                // specialAbility(currentPlayer);
                 break;
             case 3:
-                usePotion(currentPlayer);
+                // usePotion(currentPlayer);
                 break;
             case 4:
-                transferItem(currentPlayer);
+                // transferItem(currentPlayer);
                 break;
             case 5:
-                defend(currentPlayer);
+                // defend(currentPlayer);
                 break;
             case 6:
                 cout << "Turn was skipped!" << std::endl;
@@ -335,4 +338,15 @@ void PlayerManager::setWin() {
 
 bool PlayerManager::isWin() const {
     return win;
+}
+
+const vector<Player>& PlayerManager::getPlayers() const {
+    return players;
+}
+
+bool PlayerManager::validPoint(int x, int y, const Map &map) {
+    if (x < map.getMapSize() && y < map.getMapSize() && x >= 0 && y >= 0) {
+        return true;
+    }
+    return false;
 }

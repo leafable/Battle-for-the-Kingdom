@@ -4,19 +4,28 @@
 
 #ifndef BATTLE_FOR_THE_KINGDOM_MAP_H
 #define BATTLE_FOR_THE_KINGDOM_MAP_H
+#include <memory>
 #include <string>
 #include <vector>
-#include "Obstacles.h"
+#include "Point.h"
 
 using namespace std;
+
+class Character;
+class Obstacles;
+class Player;
 
 class Map {
 private:
     vector<vector<char>> map;
     int size;
 public:
-    Map();
-    string getMapStr(const vector<Obstacle>& obstacles) const;
+    Map(const vector<Point>& obstacles);
+    string getMapStr(const vector<Player> &players) const;
+
+    vector<vector<char>> getMap(const vector<Player> &players) const;
+
+    int getMapSize() const;
 };
 
 

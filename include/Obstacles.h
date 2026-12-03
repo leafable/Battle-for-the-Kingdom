@@ -6,26 +6,27 @@
 #define BATTLE_FOR_THE_KINGDOM_OBSTACLES_H
 #include <random>
 #include <vector>
+#include "Point.h"
 
 using namespace std;
 
-struct Obstacle {
-    int x;
-    int y;
-
-    bool operator==(const Obstacle other) const {
-        return x == other.x && y == other.y;
-    }
-};
+// struct Obstacle {
+//     int x;
+//     int y;
+//
+//     bool operator==(const Obstacle other) const {
+//         return x == other.x && y == other.y;
+//     }
+// };
 
 class Obstacles {
 private:
-    vector<Obstacle> obstacles;
+    vector<Point> obstacles;
 public:
     Obstacles(int numObstacles, mt19937& seed);
-    bool isDuplicate(const Obstacle& obstacle2) const;
-    bool isDiagonal(const Obstacle& obstacle2) const;
-    const vector<Obstacle>& getObstacles() const;
+    bool isDuplicate(const Point& obstacle2) const;
+    bool isDiagonal(const Point& obstacle2) const;
+    const vector<Point>& getObstacles() const;
 };
 
 

@@ -4,9 +4,9 @@
 
 #ifndef P3_PLAYER_H
 #define P3_PLAYER_H
+#include <memory>
 #include <vector>
 #include "Character.h"
-
 
 class Player {
     public:

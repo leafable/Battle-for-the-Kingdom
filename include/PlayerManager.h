@@ -4,22 +4,13 @@
 
 #ifndef P3_PLAYERMANAGER_H
 #define P3_PLAYERMANAGER_H
+
 #include <vector>
 
 #include "Player.h"
+#include "Point.h"
 
-struct Point {
-    int x, y;
-
-    bool operator==(const Point& other) const {
-        return x == other.x && y == other.y;
-    }
-
-    bool operator!=(const Point& other) const {
-        return !(*this == other);
-    }
-};
-
+class Map;
 
 class PlayerManager {
     public:
@@ -35,9 +26,9 @@ class PlayerManager {
 
     bool validMoveThree(int xo, int yo, int x, int y);
 
-    bool validPoint(int x, int y);
+    bool validPoint(int x, int y, const Map &map);
 
-    void moveMenu(Player& player);
+    void moveMenu(const Player &player, const Map &map);
 
     void attackMenu(Player& player);
 
@@ -46,14 +37,16 @@ class PlayerManager {
 
     virtual ~PlayerManager() = default;
 
-    void getPlayerInput();
+    void getPlayerInput(const Map &map);
     void setWin();
     bool isWin() const;
 
+    const std::vector<Player>& getPlayers() const;
+
     private:
-    std::vector <Player*> players;
-    Player p1;
-    Player p2;
+    std::vector<Player> players;
+    // Player p1;
+    // Player p2;
     int turn;
     bool p1Turn;
     bool win;
