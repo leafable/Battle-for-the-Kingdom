@@ -152,3 +152,11 @@ void Character::hurt(const int dmg) {
         setAlive(false);
     }
 }
+
+vector<Item> Character::getInventory() {
+    return inventory;
+}
+
+void Character::addInventory(Item item) {
+    inventory.push_back(item);
+}

@@ -44,6 +44,7 @@ class PlayerManager {
     const std::vector<Player>& getPlayers() const;
 
     private:
+    Map& map;
     std::vector<Player> players;
     // Player p1;
     // Player p2;

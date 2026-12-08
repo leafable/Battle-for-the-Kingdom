@@ -9,10 +9,12 @@
 #include "Character.h"
 #include "Player.h"
 #include "Map.h"
+#include "Obstacles.h"
 
 using namespace std;
 
-PlayerManager::PlayerManager() {
+PlayerManager::PlayerManager(int n) {
+    //map = Map(Obstacles(n));
     players.emplace_back(1);
     players.emplace_back(2);
     win = false;
@@ -86,7 +88,7 @@ std::vector<Point> PlayerManager::bfsSearch (const std::vector<std::vector<char>
     q.push({a, 0});
     visited[a.x][a.y] = true;
 
-    //vectors to replicated movement a 4 directions
+    //vectors to replicate movement a 4 directions
     int dx[4] = {1, -1, 0, 0};
     int dy[4] = {0, 0, 1, -1};
 
@@ -244,7 +246,7 @@ void PlayerManager::moveMenu(const Player &player, const Map &map) {
 
 void PlayerManager::attackMenu(Player& player) {
 
-    std::cout << "Choose the one of your characters to perform attack: " << std::endl;
+    std::cout << "Choose one of your characters to perform attack: " << std::endl;
     //std::cout << "0. Return to previous menu " << std::endl;
 
     int n = player.getCharacters().size();
@@ -260,13 +262,166 @@ void PlayerManager::attackMenu(Player& player) {
         std::cin >> j;
     }
 
-    attack(player, n);
+    player.getCharacters()[n]->attack();
+    //attack(player, n);
 }
 
-void PlayerManager::attack(Player& player, int n) {
+// void PlayerManager::attack(Player& player, int n) {
+//
+//     if (player.getCharacters()[n]->getType() == "Archer") {
+//
+//     }
+//     else {
+//         if (upDownMoves(player.getCharacters()[n], )) {}
+//     }
+//
+// }
 
-    
+//void PlayerManager::validTransfer()
 
+int chooseCharacter (Player& player) {
+    std::cout << "Choose one of your characters: " << std::endl;
+
+    int n = player.getCharacters().size();
+
+    for (int i = 0; i < n; ++i) {
+        std::cout << (i + 1) << ". " << player.getCharacters()[i]->getType() << std::endl;
+    }
+
+    int j = -1;
+
+    while (j < 0 && j >= n) {
+        std::cout << "Enter a number from 0 to " << n << ": " << std::endl;
+        std::cin >> j;
+    }
+
+    return j;
+}
+
+bool PlayerManager::upDownMoves(Character c, Point t) {
+
+    Point g = c.getCoords();
+    int x0 = g.x;
+    int y0 = g.y;
+
+    int x1 = t.x;
+    int y1 = t.y;
+
+    //check horizontal neighbors
+    if (x0 == (x1-1) || x0 == (x1+1) && y0 == y1) {
+
+        return true;
+    }
+    //check vertical neighbors
+    else if (y0 == (y1-1) || y0 == (y1+1) && x0 == x1) {
+
+        return true;
+    }
+    else {
+        return false;
+    }
+}
+
+bool PlayerManager::transferItem(Character c, Point t) {
+
+    Point g = c.getCoords();
+    int x0 = g.x;
+    int y0 = g.y;
+
+    int x1 = t.x;
+    int y1 = t.y;
+
+
+    //need to finish implementation here
+
+    //check horizontal neighbors
+    if (x0 == (x1-1) || x0 == (x1+1) && y0 == y1) {
+
+        return true;
+    }
+    //check vertical neighbors
+    else if (y0 == (y1-1) || y0 == (y1+1) && x0 == x1) {
+
+        return true;
+    }
+    else {
+        return false;
+    }
+}
+
+void PlayerManager::transferMenu(Player& player) {
+
+    int i = chooseCharacter(player);
+    int input;
+
+
+    //this will give issues if there is no inventory and for the user getting back to the main menu
+    if (player.getCharacters()[i]->getInventory().empty()) {
+        std::cout << "No inventory available!" << std::endl;
+        std::cout << "0. Choose another character" << std::endl;
+        cin >> input;
+
+        //We will keep looping until user picks a character with items in inventory
+        while (input == 0) {
+            i = chooseCharacter(player);
+        }
+    }
+    else {
+        vector<Item> v = player.getCharacters()[i]->getInventory();
+        for (int j = 0; j < v.size(); ++j) {
+            cout << (j+1) << ". " << v[j].getName() << ": " << std::endl;
+        }
+
+        int in;
+
+        cin >> in;
+
+        while (in < 1 || in > v.size()) {
+            std::cout << "Invalid. Enter an item number from 1 to " << v.size() << " : " << std::endl;
+            std::cin >> in;
+        }
+
+    }
+}
+
+void PlayerManager::usePotionMenu(Player& player) {
+    //ask for user input to get the character
+    int i = chooseCharacter(player);
+    int input;
+    int in;
+
+    //this will give issues if there is no inventory and for the user getting back to the main menu
+    //we are checking if the choosen character has any inventory items
+    if (player.getCharacters()[i]->getInventory().empty()) {
+        std::cout << "No inventory available!" << std::endl;
+        std::cout << "0. Choose another character" << std::endl;
+
+        cin >> input;
+
+        //We will keep looping until user picks a character with items in inventory
+        while (input == 0) {
+            i = chooseCharacter(player);
+        }
+    }
+    //here the character does have items in inventory
+    else {
+        vector<Item> v = player.getCharacters()[i]->getInventory();
+
+        //loop to display the items
+        for (int j = 0; j < v.size(); ++j) {
+            cout << (j+1) << ". " << v[j].getName() << std::endl;
+        }
+
+        //get initial user input
+        cin >> in;
+
+        //verify input is valid, if invalid ask again
+        while (in < 1 || in > v.size()) {
+            std::cout << "Invalid. Enter an item number from 1 to " << v.size() << " : " << std::endl;
+            std::cin >> in;
+        }
+
+    }
 }
 
 void PlayerManager::getPlayerInput(const Map &map) {
@@ -308,10 +463,10 @@ void PlayerManager::getPlayerInput(const Map &map) {
                 // specialAbility(currentPlayer);
                 break;
             case 3:
-                // usePotion(currentPlayer);
+                usePotionMenu(currentPlayer);
                 break;
             case 4:
-                // transferItem(currentPlayer);
+                transferMenu(currentPlayer);
                 break;
             case 5:
                 // defend(currentPlayer);
