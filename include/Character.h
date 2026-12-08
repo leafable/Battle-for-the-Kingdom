@@ -66,6 +66,7 @@ public:
     virtual void specialAbility(const Map &grid, vector<Player> &players) = 0;
     int getPlayerId() const;
     void hurt(int dmg);
+    char getDirection(const Map& map);
 
     vector<Item> getInventory();
 

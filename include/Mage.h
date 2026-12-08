@@ -10,7 +10,7 @@
 
 class Mage : public Character {
 private:
-
+    int healAmount;
 public:
     Mage(int playerID);
     void attack(const Map &map, const vector<Player> &players) override;
