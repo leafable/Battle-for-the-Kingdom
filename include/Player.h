@@ -7,6 +7,7 @@
 #include <memory>
 #include <vector>
 #include "Character.h"
+#include "Inventory.h"
 
 class Player {
     public:
@@ -25,6 +26,7 @@ class Player {
     int id;
     std::vector<std::unique_ptr<Character>> c;
     int turn;
+    vector<Inventory> items;
     //bool lost;
 };
 

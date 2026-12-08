@@ -8,6 +8,8 @@
 #include <iostream>
 #include <memory>
 #include <vector>
+
+#include "Inventory.h"
 #include "Point.h"
 
 using namespace std;
@@ -42,6 +44,10 @@ protected:
     // // Vector of characters
     // vector<unique_ptr<Character>> characters;
 
+    vector<Item> inventory;
+
+    bool defend = false;
+
 public:
     Character();
     virtual ~Character() = default;
@@ -60,6 +66,11 @@ public:
     virtual void specialAbility(const Map &grid, vector<Player> &players) = 0;
     int getPlayerId() const;
     void hurt(int dmg);
+
+    vector<Item> getInventory();
+
+    void addInventory(Item item);
+
     // const vector<unique_ptr<Character>> &getCharacters() const;
     // void addCharacter(unique_ptr<Character> character);
 };
