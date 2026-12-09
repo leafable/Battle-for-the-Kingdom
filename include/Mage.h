@@ -14,7 +14,7 @@ private:
 public:
     Mage(int playerID);
     void attack(const Map &map, const vector<Player> &players) override;
-    void specialAbility(const Map &map, vector<Player> &players) override;
+    void heal(const Map &map, vector<Player> &players) override;
 };
 
 
