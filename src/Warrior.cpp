@@ -16,6 +16,7 @@ Warrior::Warrior(const int playerID) {
     range = 3;
     this->playerID = playerID;
     coords = playerID % 2 == 0 ? Point{0, 0} : Point{5, 7};
+    inventory = Inventory("Warrior");
     shieldDamageReduction = 0.5;
     shieldActiveFlag = false;
 }

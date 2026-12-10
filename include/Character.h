@@ -44,7 +44,7 @@ protected:
     // // Vector of characters
     // vector<unique_ptr<Character>> characters;
 
-    vector<Item> inventory;
+    Inventory inventory;
 
     bool defend = false;
 
@@ -68,9 +68,9 @@ public:
     void hurt(int dmg);
     char getDirection(const Map& map);
 
-    vector<Item> getInventory();
+    Inventory getInventory();
 
-    void addInventory(Item item);
+//    void addInventory(Item item);
 
     // const vector<unique_ptr<Character>> &getCharacters() const;
     // void addCharacter(unique_ptr<Character> character);

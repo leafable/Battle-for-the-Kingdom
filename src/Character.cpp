@@ -4,7 +4,7 @@
 
 #include "../include/Character.h"
 
-Character::Character() {
+Character::Character() : inventory("") {
     type = "";
     maxMovement = 0;
     maxHealth = 0;
@@ -153,13 +153,13 @@ void Character::hurt(const int dmg) {
     }
 }
 
-vector<Item> Character::getInventory() {
+Inventory Character::getInventory() {
     return inventory;
 }
 
-void Character::addInventory(Item item) {
-    inventory.push_back(item);
-}
+// void Character::addInventory(Item item) {
+//     inventory.push_back(item);
+// }
 
 char Character::getDirection(const Map& map){
     cout << endl << "   ^" << endl << "    W" << endl << "< A   D >" << endl << "    S" << endl << "    v" << endl;

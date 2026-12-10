@@ -16,7 +16,7 @@ class PlayerManager {
     public:
     PlayerManager();
 
-    void displayMoveMenu(Player& player);
+    void displayMoveMenu(Player& player, Map& map);
 
     static void displayMainMenu();
 
@@ -30,21 +30,36 @@ class PlayerManager {
 
     void moveMenu(const Player &player, const Map &map);
 
-    void attackMenu(Player& player);
+    void attackMenu(Player &player, const Map &map);
+
+    int chooseCharacter(Player &player);
+
+    int chooseCharacterSpecial(Player &player);
+
+    bool upDownMoves(Character &c, Point t);
+
+    bool transferItem(Character &c, Point t);
+
+    void transferMenu(Player &player);
 
     void attack(Player &player, int n);
 
 
     virtual ~PlayerManager() = default;
 
-    void getPlayerInput(const Map &map);
+    void usePotionMenu(Player &player);
+
+    void defendMenu(Player &player);
+
+    void specialAbilityMenu(Player &player, Map &map);
+
+    void getPlayerInput(Map &map);
     void setWin();
     bool isWin() const;
 
     const std::vector<Player>& getPlayers() const;
 
     private:
-    Map& map;
     std::vector<Player> players;
     // Player p1;
     // Player p2;

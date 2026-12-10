@@ -20,6 +20,7 @@ Archer::Archer(const int playerID) {
     range = 3;
     this->playerID = playerID;
     coords = playerID % 2 == 0 ? Point{1, 0} : Point{6, 7};
+    inventory = Inventory("Archer");
 }
 
 void Archer::attack(const Map& map, const vector<Player> &players) {
