@@ -33,12 +33,12 @@ void Warrior::attack(const Map& map, const vector<Player> &players) {
     if (sword >= Point{0, 0} && sword <= Point{7, 7}) {
         if (map.getMap(players)[sword.y][sword.x] == '#') {
             cout << "Your sword hit a wall!" << endl;
-            break;
-        }
-        for (auto& player : players) {
-            for (auto& character : player.getCharacters()) {
-                if (sword == character->getCoords() && player.getId() != getPlayerId()) {
-                    hurt(damage);
+        }else{
+            for (auto& player : players) {
+                for (auto& character : player.getCharacters()) {
+                    if (sword == character->getCoords() && player.getId() != getPlayerId()) {
+                        hurt(damage);
+                    }
                 }
             }
         }
@@ -48,55 +48,16 @@ void Warrior::attack(const Map& map, const vector<Player> &players) {
     }
 }
 
-void Warrior::shield(const Map &map, vector<Player> &players) {
-    cout << "Type Y if you want to shield yourself and O if you want to shield others" << endl;
-    do{
-        bool flag{};
-        char target{};
-        if (!cin || flag) {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "Error: Invalid direction!" << endl;
-        }
-
-        cout << "Target: ";
-        cin >> target;
-        target = static_cast<char>(toupper(target));
-
-        if (target != 'Y' && target != 'O') {
-            flag = true;
-        }
-    }while(!cin || flag);
-
-    if(target == 'O'){
-        char direction = getDirection(map);
-
-        // W = {0, 1}, A = {-1, 0}, S = {0, -1}, D = {1, 0}
-        Point increment = {direction == 'A' || direction == 'D' ? (direction == 'A' ? -1 : 1) : 0,
-        direction == 'W' || direction == 'S' ? (direction == 'S' ? -1 : 1) : 0};
+void Warrior::specialAbility(const Map &map, vector<Player> &players) {
+    if(!shieldActiveFlag){
+        shieldActiveFlag = true;
     }
+}
 
-    Point shield = coords;
-    if(target == 'O'){
-        shield += increment;
-    }
+void Warrior::turnOffShield(){
+    shieldActiveFlag = false;
+}
 
-    // Check that coords are within bounds
-    if (shield >= Point{0, 0} && shield <= Point{7, 7}) {
-        if (map.getMap(players)[shield.y][shield.x] == '#') {
-            cout << "Your heal hit a wall!" << endl;
-            break;
-        }
-        for (auto& player : players) {
-            for (auto& character : player.getCharacters()) {
-                if (shield == character->getCoords() && player.getId() == getPlayerId()) {
-                    shieldActiveFlag = true;
-                    setHealth(healAmount);
-                }
-            }
-        }
-    }
-    else {
-        throw OutOfBoundsException("Shield went out of bounds!");
-    }
+double Warrior::getShieldDamageReduction(){
+    return shieldDamageReduction;
 }
