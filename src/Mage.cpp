@@ -47,7 +47,7 @@ void Mage::attack(const Map& map, const vector<Player> &players) {
     }
 }
 
-void Mage::heal(const Map &map, vector<Player> &players) {
+void Mage::specialAbility(const Map &map, vector<Player> &players) {
     cout << "Type Y if you want to heal yourself and O if you want to heal others" << endl;
     do{
         bool flag{};
