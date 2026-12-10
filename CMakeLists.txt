@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 4.3)
 project(Battle_for_the_Kingdom)
 
-set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD 23)
 
 include_directories(include)
 include_directories(src)

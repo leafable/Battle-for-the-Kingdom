@@ -16,6 +16,7 @@ Mage::Mage(const int playerID) {
     range = 3;
     this->playerID = playerID;
     coords = playerID % 2 == 0 ? Point{2, 0} : Point{7, 7};
+    inventory = Inventory("Mage");
 }
 
 void Mage::attack(const Map& map, const vector<Player> &players) {

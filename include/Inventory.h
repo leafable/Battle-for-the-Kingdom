@@ -6,11 +6,15 @@
 #define BATTLE_FOR_THE_KINGDOM_INVENTORY_H
 #include <vector>
 
+#include "Character.h"
+
 //#include "Item.h"
 
 struct Item {
-    Item(std::string in) : itemName(in){};
-    //'std::string itemName = "potion";
+    Item() {
+        std::string itemName;
+    }
+
     std::string itemName;
 
     std::string getName() {
@@ -18,21 +22,30 @@ struct Item {
     }
 };
 
+struct Potion:Item {
+    Potion() : Item() {}
+};
 
 class Inventory {
     public:
     Inventory(std::string n);
 
+    void itemsPush(Item item);
+
     void transfer(std::vector<Inventory> recipient);
 
+    void useItem(Character &c);
+
     std::string getName(Item i);
+
+    vector<Item> getItems();
+
+    bool isEmpty();
 
 private:
     std::vector<Item> items;
     std::string itemName;
     int index;
-
-
 };
 
 
