@@ -9,7 +9,7 @@
 Inventory::Inventory(std::string n) {
     if (n == "Archer" || n == "Warrior") {
         items = std::vector<Item>();
-        items.emplace_back("Potion");
+        items.emplace_back();
         index = 1;
     }
     else if (n == "Mage") {
@@ -31,12 +31,19 @@ void Inventory::transfer(vector<Inventory> recipient) {
     this->items.erase(this->items.begin() + (index-1));
 }
 
-void Inventory::useItem(vector<Inventory> player) {
-
-
-
+void Inventory::useItem(Character& c) {
+    items.pop_back();
+    c.setCurrentHealth(c.getCurrentHealth()+30);
 }
 
 string Inventory::getName(Item i){
     return i.getName();
+}
+
+vector<Item> Inventory::getItems() {
+    return items;
+}
+
+bool Inventory::isEmpty() {
+    return items.empty();
 }

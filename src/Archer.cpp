@@ -14,6 +14,7 @@ Archer::Archer(const int playerID) : Character("Archer", 20, 3, 70, 3, playerID)
     specialDamage = 35;
     coords = playerID % 2 == 0 ? Point{1, 0} : Point{6, 7};
     powerShotCooldown = 0;
+    inventory = Inventory("Archer");
 }
 
 void Archer::attack(const Map& map, const vector<Player> &players) {

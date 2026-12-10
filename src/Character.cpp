@@ -216,3 +216,4 @@ bool Character::isWarrior(Character* character) {
 // void Character::addCharacter(unique_ptr<Character> character) {
 //     characters.push_back(std::move(character));
 // }
+// }

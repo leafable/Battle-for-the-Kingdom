@@ -23,7 +23,7 @@ PlayerManager::PlayerManager(int n) {
     p1Turn = true;
 }
 
-void PlayerManager::displayMoveMenu(Player& player) {
+void PlayerManager::displayMoveMenu(Player& player, Map& map) {
 
     std::cout << "Would you like to move a character: " << std::endl;
     std::cout << "0. Skip character movement " << std::endl;
@@ -32,17 +32,6 @@ void PlayerManager::displayMoveMenu(Player& player) {
         std::cout << (i + 1) << ". " << player.getCharacters()[i]->getType() << std::endl;
     }
 
-    // if (turn%2 == 1) {
-    //     for (int i = 0; i < p1.getCharacters().size(); ++i) {
-    //         std::cout << (i + 1) << ". " << p1.getCharacters()[i]->name << std::endl;
-    //     }
-    // }
-    // else {
-    //     for (int i = 0; i < p2.getCharacters().size(); ++i) {
-    //         std::cout << (i + 1) << ". " << p2.getCharacters()[i]->name << std::endl;
-    //     }
-    //
-    // }
 }
 
 void PlayerManager::displayMainMenu() {
@@ -165,31 +154,14 @@ void PlayerManager::moveMenu(const Player &player, const Map &map) {
 
     int num = player.getCharacters().size();
 
-    // if (turn%2 == 1) {
-    //     num = p1.getCharacters().size();
-    // }
-    // else {
-    //     num = p2.getCharacters().size();
-    // }
-
 
     //check for valid input
     while (i <= 0 || i >= num) {
-        std::cout << "Invalid. Enter a number from 0 to " << num << " : " << std::endl;
+        std::cout << "Invalid. Enter a number from 0 to " << num << ": " << std::endl;
         std::cin >> i;
     }
 
     Character* current = player.getCharacters()[i].get();
-
-    // if (turn%2 == 1) {
-    //     current = p1.getCharacters()[i];
-    //     //type = current.getType();
-    // }
-    // else {
-    //     current = p2.getCharacters()[i];
-    //     //type = current.getType();
-    // }
-
 
     string type = current->getType();
     int steps = current->getMaxMovement();
@@ -215,37 +187,9 @@ void PlayerManager::moveMenu(const Player &player, const Map &map) {
         path = bfsSearch(grid, a, b, steps);
     }
 
-
-
-    // player.getCharacters()[i].move(b);
-
-    // if (i >= 0 && i <= num) {
-    //     if (turn%2 == 1) {
-    //         p1.getCharacters()[i].move(x, y);
-    //     }
-    //     else {
-    //         p2.getCharacters()[i].move(x, y);
-    //     }
-    // }
-
-
-    // if (turn%2 == 1) {
-    //     std::cout << "Enter the character you wish to move: " << std::endl;
-    //     //std::cout << "(Enter x to return)" << std::endl;
-    //     for (int i = 0; i < p1->getCharacters().size(); i++) {
-    //         //p1->getCharacters().
-    //     }
-    // }
-    // else {
-    //     std::cout << "Enter the character you wish to move: " << std::endl;
-    //     for (int i = 0; i < p2->getCharacters().size(); i++) {
-    //         //p2->getCharacters().
-    //     }
-    // }
-
 }
 
-void PlayerManager::attackMenu(Player& player) {
+void PlayerManager::attackMenu(Player& player, const Map& map) {
 
     std::cout << "Choose one of your characters to perform attack: " << std::endl;
     //std::cout << "0. Return to previous menu " << std::endl;
@@ -263,7 +207,7 @@ void PlayerManager::attackMenu(Player& player) {
         std::cin >> j;
     }
 
-    // player.getCharacters()[n]->attack();
+    player.getCharacters()[n]->attack(map, players);
     //attack(player, n);
 }
 
@@ -280,13 +224,45 @@ void PlayerManager::attackMenu(Player& player) {
 
 //void PlayerManager::validTransfer()
 
-int chooseCharacter (Player& player) {
+int PlayerManager::chooseCharacter (Player& player) {
     std::cout << "Choose one of your characters: " << std::endl;
 
     int n = player.getCharacters().size();
 
     for (int i = 0; i < n; ++i) {
         std::cout << (i + 1) << ". " << player.getCharacters()[i]->getType() << std::endl;
+    }
+
+    int j = -1;
+
+    while (j < 0 && j >= n) {
+        std::cout << "Enter a number from 0 to " << n << ": " << std::endl;
+        std::cin >> j;
+    }
+
+    return j;
+}
+
+int PlayerManager::chooseCharacterSpecial (Player& player) {
+    std::cout << "Choose one of your characters: " << std::endl;
+
+    int n = player.getCharacters().size();
+
+    for (int i = 0; i < n; ++i) {
+        std::cout << (i + 1) << ". " << player.getCharacters()[i]->getType() << " - ";
+
+        if (player.getCharacters()[i]->getType() == "Archer") {
+            std::cout << "Power Shot" << std::endl;
+        }
+        else if (player.getCharacters()[i]->getType() == "Mage") {
+            std::cout << "Heal" << std::endl;
+
+        }
+        else if (player.getCharacters()[i]->getType() == "Warrior") {
+            std::cout << "Shield" << std::endl;
+        }
+
+
     }
 
     int j = -1;
@@ -357,7 +333,7 @@ void PlayerManager::transferMenu(Player& player) {
 
 
     //this will give issues if there is no inventory and for the user getting back to the main menu
-    if (player.getCharacters()[i]->getInventory().empty()) {
+    if (player.getCharacters()[i]->getInventory().isEmpty()) {
         std::cout << "No inventory available!" << std::endl;
         std::cout << "0. Choose another character" << std::endl;
         cin >> input;
@@ -368,7 +344,7 @@ void PlayerManager::transferMenu(Player& player) {
         }
     }
     else {
-        vector<Item> v = player.getCharacters()[i]->getInventory();
+        vector<Item> v = player.getCharacters()[i]->getInventory().getItems();
         for (int j = 0; j < v.size(); ++j) {
             cout << (j+1) << ". " << v[j].getName() << ": " << std::endl;
         }
@@ -378,7 +354,7 @@ void PlayerManager::transferMenu(Player& player) {
         cin >> in;
 
         while (in < 1 || in > v.size()) {
-            std::cout << "Invalid. Enter an item number from 1 to " << v.size() << " : " << std::endl;
+            std::cout << "Invalid. Enter an item number from 1 to " << v.size() << ": " << std::endl;
             std::cin >> in;
         }
 
@@ -392,9 +368,11 @@ void PlayerManager::usePotionMenu(Player& player) {
     int in;
 
     //this will give issues if there is no inventory and for the user getting back to the main menu
-    //we are checking if the choosen character has any inventory items
-    if (player.getCharacters()[i]->getInventory().empty()) {
-        std::cout << "No inventory available!" << std::endl;
+    //we are checking if the chosen character has any inventory items
+    //and if the player has full health
+    if (player.getCharacters()[i]->getInventory().isEmpty() ||
+        player.getCharacters()[i]->getCurrentHealth() == 100) {
+        std::cout << "No usable inventory available!" << std::endl;
         std::cout << "0. Choose another character" << std::endl;
 
         cin >> input;
@@ -406,7 +384,7 @@ void PlayerManager::usePotionMenu(Player& player) {
     }
     //here the character does have items in inventory
     else {
-        vector<Item> v = player.getCharacters()[i]->getInventory();
+        vector<Item> v = player.getCharacters()[i]->getInventory().getItems();
 
         //loop to display the items
         for (int j = 0; j < v.size(); ++j) {
@@ -422,10 +400,27 @@ void PlayerManager::usePotionMenu(Player& player) {
             std::cin >> in;
         }
 
+        //call the function to use the potion and remove potion from vector
+        player.getCharacters()[i]->getInventory().useItem(player.getCharacters()[i]);
+
     }
 }
 
-void PlayerManager::getPlayerInput(const Map &map) {
+void PlayerManager::defendMenu(Player& player) {
+
+    int i = chooseCharacter(player);
+
+    //player.getCharacters()[i]->defend();
+}
+
+void PlayerManager::specialAbilityMenu(Player& player, Map& map) {
+
+    int i = chooseCharacterSpecial(player);
+
+    player.getCharacters()[i]->specialAbility(map, players);
+}
+
+void PlayerManager::getPlayerInput(Map &map) {
 
     while (!win) {
         turn++;
@@ -440,7 +435,7 @@ void PlayerManager::getPlayerInput(const Map &map) {
             currentPlayer = &players[1];
         }
 
-        displayMoveMenu(*currentPlayer);
+        displayMoveMenu(*currentPlayer, map);
 
         moveMenu(*currentPlayer, map);
 
@@ -458,10 +453,10 @@ void PlayerManager::getPlayerInput(const Map &map) {
 
         switch (i) {
             case 1:
-                // attackMenu(currentPlayer);
+                attackMenu(*currentPlayer, map);
                 break;
             case 2:
-                // specialAbility(currentPlayer);
+                specialAbilityMenu(*currentPlayer, map);
                 break;
             case 3:
                 usePotionMenu(*currentPlayer);
@@ -470,7 +465,7 @@ void PlayerManager::getPlayerInput(const Map &map) {
                 transferMenu(*currentPlayer);
                 break;
             case 5:
-                // defend(currentPlayer);
+                defendMenu(*currentPlayer);
                 break;
             case 6:
                 cout << "Turn was skipped!" << std::endl;
@@ -479,6 +474,8 @@ void PlayerManager::getPlayerInput(const Map &map) {
                 return;
         }
     }
+
+
 
     if (turn%2 == 1) {
         std::cout << "Player 1 wins!" << std::endl;

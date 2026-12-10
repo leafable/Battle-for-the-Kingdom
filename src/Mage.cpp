@@ -11,6 +11,7 @@
 
 Mage::Mage(const int playerID) : Character("Mage", 30, 2, 60, 2, playerID) {
     coords = playerID % 2 == 0 ? Point{2, 0} : Point{7, 7};
+    inventory = Inventory("Mage");
     healAmount = 20;
 }
 

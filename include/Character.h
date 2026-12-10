@@ -43,11 +43,9 @@ protected:
     int playerID;
     // // Vector of characters
     // vector<unique_ptr<Character>> characters;
-    vector<Item> inventory;
     bool defenseFlag;
     double defenseMultiplier;
-    string wallHitMsg;
-    string outOfBoundsMsg;
+    Inventory inventory;
 
 public:
     Character(const string &type, int damage, int range, int maxHealth, int maxMovement, int playerID);
@@ -74,6 +72,11 @@ public:
     bool isArcher(Character* character);
     bool isMage(Character* character);
     bool isWarrior(Character* character);
+
+    Inventory getInventory();
+
+//    void addInventory(Item item);
+
     // const vector<unique_ptr<Character>> &getCharacters() const;
     // void addCharacter(unique_ptr<Character> character);
 };
