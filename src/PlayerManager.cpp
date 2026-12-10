@@ -401,7 +401,7 @@ void PlayerManager::usePotionMenu(Player& player) {
         }
 
         //call the function to use the potion and remove potion from vector
-        player.getCharacters()[i]->getInventory().useItem(player.getCharacters()[i]);
+        player.getCharacters()[i]->getInventory().useItem(*player.getCharacters()[i]);
 
     }
 }

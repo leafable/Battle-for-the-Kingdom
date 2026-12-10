@@ -5,6 +5,7 @@
 #include "../include/Inventory.h"
 
 #include "Player.h"
+#include "Character.h"
 
 Inventory::Inventory(std::string n) {
     if (n == "Archer" || n == "Warrior") {
@@ -32,8 +33,13 @@ void Inventory::transfer(vector<Inventory> recipient) {
 }
 
 void Inventory::useItem(Character& c) {
-    items.pop_back();
-    c.setCurrentHealth(c.getCurrentHealth()+30);
+    if (!items.empty()) {
+        items.pop_back();
+        c.setCurrentHealth(c.getCurrentHealth()+30);
+    }
+    else {
+        cout << "Inventory is empty!" << endl;
+    }
 }
 
 string Inventory::getName(Item i){

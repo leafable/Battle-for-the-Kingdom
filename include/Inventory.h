@@ -7,9 +7,7 @@
 #include <string>
 #include <vector>
 
-#include "Character.h"
-
-//#include "Item.h"
+class Character;
 
 struct Item {
     Item() {
@@ -29,6 +27,8 @@ struct Potion:Item {
 
 class Inventory {
     public:
+    Inventory() = default;
+
     Inventory(std::string n);
 
     void itemsPush(Item item);
@@ -39,7 +39,7 @@ class Inventory {
 
     std::string getName(Item i);
 
-    vector<Item> getItems();
+    std::vector<Item> getItems();
 
     bool isEmpty();
 

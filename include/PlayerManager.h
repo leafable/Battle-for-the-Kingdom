@@ -42,12 +42,6 @@ class PlayerManager {
 
     void transferMenu(Player &player);
 
-    bool upDownMoves(Character &c, Point t);
-
-    bool transferItem(Character &c, Point t);
-
-    void transferMenu(Player &player);
-
     void attack(Player &player, int n);
 
 

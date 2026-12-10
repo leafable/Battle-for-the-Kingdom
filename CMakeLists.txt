@@ -12,8 +12,8 @@ add_executable(Battle_for_the_Kingdom
         include/Archer.h
         src/Character.cpp
         include/Character.h
-#        src/Inventory.cpp
-#        include/Inventory.h
+        src/Inventory.cpp
+        include/Inventory.h
         src/Item.cpp
         include/Item.h
         src/Mage.cpp
