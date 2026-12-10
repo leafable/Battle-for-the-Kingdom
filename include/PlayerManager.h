@@ -14,7 +14,7 @@ class Map;
 
 class PlayerManager {
     public:
-    PlayerManager();
+    PlayerManager(int n);
 
     void displayMoveMenu(Player& player);
 
@@ -32,10 +32,18 @@ class PlayerManager {
 
     void attackMenu(Player& player);
 
+    bool upDownMoves(Character &c, Point t);
+
+    bool transferItem(Character &c, Point t);
+
+    void transferMenu(Player &player);
+
     void attack(Player &player, int n);
 
 
     virtual ~PlayerManager() = default;
+
+    void usePotionMenu(Player &player);
 
     void getPlayerInput(const Map &map);
     void setWin();
@@ -44,7 +52,7 @@ class PlayerManager {
     const std::vector<Player>& getPlayers() const;
 
     private:
-    Map& map;
+    // Map& map;
     std::vector<Player> players;
     // Player p1;
     // Player p2;

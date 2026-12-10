@@ -15,8 +15,9 @@ using namespace std;
 
 PlayerManager::PlayerManager(int n) {
     //map = Map(Obstacles(n));
-    players.emplace_back(1);
-    players.emplace_back(2);
+    for (int i = 0; i < n; i++) {
+        players.emplace_back(i + 1);
+    }
     win = false;
     turn = 0;
     p1Turn = true;
@@ -262,7 +263,7 @@ void PlayerManager::attackMenu(Player& player) {
         std::cin >> j;
     }
 
-    player.getCharacters()[n]->attack();
+    // player.getCharacters()[n]->attack();
     //attack(player, n);
 }
 
@@ -298,7 +299,7 @@ int chooseCharacter (Player& player) {
     return j;
 }
 
-bool PlayerManager::upDownMoves(Character c, Point t) {
+bool PlayerManager::upDownMoves(Character& c, Point t) {
 
     Point g = c.getCoords();
     int x0 = g.x;
@@ -322,7 +323,7 @@ bool PlayerManager::upDownMoves(Character c, Point t) {
     }
 }
 
-bool PlayerManager::transferItem(Character c, Point t) {
+bool PlayerManager::transferItem(Character& c, Point t) {
 
     Point g = c.getCoords();
     int x0 = g.x;
@@ -463,10 +464,10 @@ void PlayerManager::getPlayerInput(const Map &map) {
                 // specialAbility(currentPlayer);
                 break;
             case 3:
-                usePotionMenu(currentPlayer);
+                usePotionMenu(*currentPlayer);
                 break;
             case 4:
-                transferMenu(currentPlayer);
+                transferMenu(*currentPlayer);
                 break;
             case 5:
                 // defend(currentPlayer);

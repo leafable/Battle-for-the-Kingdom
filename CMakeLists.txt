@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 4.3)
 project(Battle_for_the_Kingdom)
 
-set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD 23)
 
 include_directories(include)
 include_directories(src)
@@ -12,8 +12,8 @@ add_executable(Battle_for_the_Kingdom
         include/Archer.h
         src/Character.cpp
         include/Character.h
-        src/Inventory.cpp
-        include/Inventory.h
+#        src/Inventory.cpp
+#        include/Inventory.h
         src/Item.cpp
         include/Item.h
         src/Mage.cpp

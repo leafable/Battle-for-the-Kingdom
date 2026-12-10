@@ -4,6 +4,7 @@
 
 #ifndef BATTLE_FOR_THE_KINGDOM_INVENTORY_H
 #define BATTLE_FOR_THE_KINGDOM_INVENTORY_H
+#include <string>
 #include <vector>
 
 //#include "Item.h"

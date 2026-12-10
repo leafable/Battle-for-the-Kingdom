@@ -26,10 +26,10 @@ protected:
     // Name of the character, used to differentiate between characters
     string type;
     // The amount of health a character has left
-    double currentHealth;
+    int currentHealth;
     // The max health a character can have, stops the character from just
     // receiving healing for 20 turns and having an ungodly amount of hp
-    double maxHealth;
+    int maxHealth;
     // Attack power of the character, used to determine how much health an
     // opposing character loses when this character attacks
     int damage;
@@ -43,35 +43,37 @@ protected:
     int playerID;
     // // Vector of characters
     // vector<unique_ptr<Character>> characters;
-
     vector<Item> inventory;
-
-    bool defend = false;
+    bool defenseFlag;
+    double defenseMultiplier;
+    string wallHitMsg;
+    string outOfBoundsMsg;
 
 public:
-    Character();
+    Character(const string &type, int damage, int range, int maxHealth, int maxMovement, int playerID);
     virtual ~Character() = default;
     Point getCoords() const;
     void setCoords(const Point &coords);
     int getMaxMovement() const;
     string getType() const;
-    double getCurrentHealth() const;
-    void setCurrentHealth(double newCurrentHealth);
-    double getMaxHealth() const;
-    void setMaxHealth(double newMaxHealth);
+    int getCurrentHealth() const;
+    void setCurrentHealth(int newCurrentHealth);
+    int getMaxHealth() const;
+    void setMaxHealth(int newMaxHealth);
     int getDamage() const;
     bool getAlive() const;
     void setAlive(bool alive);
-    virtual void attack(const Map &grid, const vector<Player> &players) = 0;
+    virtual void attack(const Map& map, const vector<Player> &players) = 0;
     virtual void specialAbility(const Map &grid, vector<Player> &players) = 0;
+    void defend();
     int getPlayerId() const;
     void hurt(int dmg);
     char getDirection(const Map& map);
-
     vector<Item> getInventory();
-
     void addInventory(Item item);
-
+    bool isArcher(Character* character);
+    bool isMage(Character* character);
+    bool isWarrior(Character* character);
     // const vector<unique_ptr<Character>> &getCharacters() const;
     // void addCharacter(unique_ptr<Character> character);
 };
