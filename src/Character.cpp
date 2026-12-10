@@ -4,15 +4,16 @@
 
 #include "../include/Character.h"
 
-Character::Character() : inventory("") {
-    type = "";
-    maxMovement = 0;
-    maxHealth = 0;
-    currentHealth = maxHealth;
-    damage = 0;
-    range = 0;
-    playerID = 0;
-    alive = false;
+#include <limits>
+
+#include "Archer.h"
+#include "Mage.h"
+#include "Map.h"
+#include "OutOfBoundsException.h"
+#include "Player.h"
+#include "Warrior.h"
+
+Character::Character(const string &type, const int damage, const int range, const int maxHealth, const int maxMovement, const int playerID) : type(type), damage(damage), range(range), maxHealth(maxHealth), currentHealth(maxHealth), maxMovement(maxMovement), playerID(playerID), alive(true), defenseFlag(false), defenseMultiplier(.75) {
 }
 
 Point Character::getCoords() const {
@@ -31,35 +32,23 @@ string Character::getType() const {
     return type;
 }
 
-double Character::getCurrentHealth() const {
+int Character::getCurrentHealth() const {
     return currentHealth;
 }
 
-double Character::getMaxHealth() const {
+int Character::getMaxHealth() const {
     return maxHealth;
 }
-
-// double Character::getRegen(){
-//     return regen;
-// }
 
 int Character::getDamage() const {
     return damage;
 }
 
-// double Character::getDefense(){
-//     return defense;
-// }
-
-// double Character::getCriticalAttackChance(){
-//     return criticalAttackChance;
-// }
-
 bool Character::getAlive() const {
     return alive;
 }
 
-void Character::setCurrentHealth(const double newCurrentHealth) {
+void Character::setCurrentHealth(const int newCurrentHealth) {
     if (newCurrentHealth <= 0) {
         currentHealth = 0;
         alive = false;
@@ -70,7 +59,7 @@ void Character::setCurrentHealth(const double newCurrentHealth) {
     }
 }
 
-void Character::setMaxHealth(const double newMaxHealth) {
+void Character::setMaxHealth(const int newMaxHealth) {
     if (newMaxHealth <= 0) {
         maxHealth = 0;
         currentHealth = 0;
@@ -82,6 +71,98 @@ void Character::setMaxHealth(const double newMaxHealth) {
         maxHealth = newMaxHealth;
     }
 }
+
+void Character::defend() {
+    defenseFlag = true;
+}
+
+int Character::getPlayerId() const {
+    return playerID;
+}
+
+void Character::hurt(const int dmg) {
+    cout << "Your attack hit Player " << getPlayerId() << "'s " << getType() << " and dealt " << dmg << " damage!" << endl;
+    setCurrentHealth(getCurrentHealth() - dmg > 0 ? getCurrentHealth() - dmg : 0);
+    if (getCurrentHealth() == 0) {
+        cout << "Player " << getPlayerId() << "'s " << getType() << " has been eliminated!" << endl;
+        setAlive(false);
+    }
+}
+
+vector<Item> Character::getInventory() {
+    return inventory;
+}
+
+void Character::addInventory(Item item) {
+    inventory.push_back(item);
+}
+
+char Character::getDirection(const Map& map){
+    cout << endl << "   ^" << endl << "    W" << endl << "< A   D >" << endl << "    S" << endl << "    v" << endl;
+
+    bool flag{};
+    char direction{};
+    do {
+        if (!cin || flag) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Error: Invalid direction!" << endl;
+        }
+
+        cout << "Direction: ";
+        cin >> direction;
+        direction = static_cast<char>(toupper(direction));
+
+        if (direction != 'W' && direction != 'A' && direction != 'S' && direction != 'D') {
+            flag = true;
+        }
+
+    } while (!cin || flag);
+    return direction;
+}
+
+void Character::setAlive(bool alive) {
+    this->alive = alive;
+}
+
+bool Character::isArcher(Character* character) {
+    const Character* temp = dynamic_cast<Archer*>(character);
+
+    if (temp == nullptr) {
+        return false;
+    }
+    return true;
+}
+
+bool Character::isMage(Character* character) {
+    const Character* temp = dynamic_cast<Mage*>(character);
+
+    if (temp == nullptr) {
+        return false;
+    }
+    return true;
+}
+
+bool Character::isWarrior(Character* character) {
+    const Character* temp = dynamic_cast<Warrior*>(character);
+
+    if (temp == nullptr) {
+        return false;
+    }
+    return true;
+}
+
+// double Character::getDefense(){
+//     return defense;
+// }
+
+// double Character::getCriticalAttackChance(){
+//     return criticalAttackChance;
+// }
+
+// double Character::getRegen(){
+//     return regen;
+// }
 
 // void Character::setRegen(double newRegen){
 //     regen = newRegen;
@@ -102,10 +183,6 @@ void Character::setMaxHealth(const double newMaxHealth) {
 // void Character::setCriticalDamage(double newCriticalAttack){
 //     criticalDamage = newCriticalAttack;
 // }
-
-void Character::setAlive(bool alive) {
-    this->alive = alive;
-}
 
 // void Character::hurt(Character& enemy){
 //     random_device rd;
@@ -139,48 +216,4 @@ void Character::setAlive(bool alive) {
 // void Character::addCharacter(unique_ptr<Character> character) {
 //     characters.push_back(std::move(character));
 // }
-
-int Character::getPlayerId() const {
-    return playerID;
-}
-
-void Character::hurt(const int dmg) {
-    cout << "Your attack hit Player " << getPlayerId() << "'s " << getType() << " and dealt " << dmg << " damage!" << endl;
-    setCurrentHealth(getCurrentHealth() - dmg > 0 ? getCurrentHealth() - dmg : 0);
-    if (getCurrentHealth() == 0) {
-        cout << "Player " << getPlayerId() << "'s " << getType() << " has been eliminated!" << endl;
-        setAlive(false);
-    }
-}
-
-Inventory Character::getInventory() {
-    return inventory;
-}
-
-// void Character::addInventory(Item item) {
-//     inventory.push_back(item);
 // }
-
-char Character::getDirection(const Map& map){
-    cout << endl << "   ^" << endl << "    W" << endl << "< A   D >" << endl << "    S" << endl << "    v" << endl;
-
-    bool flag{};
-    char direction{};
-    do {
-        if (!cin || flag) {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "Error: Invalid direction!" << endl;
-        }
-
-        cout << "Direction: ";
-        cin >> direction;
-        direction = static_cast<char>(toupper(direction));
-
-        if (direction != 'W' && direction != 'A' && direction != 'S' && direction != 'D') {
-            flag = true;
-        }
-
-    } while (!cin || flag);
-    return direction;
-}

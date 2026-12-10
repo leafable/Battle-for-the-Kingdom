@@ -13,9 +13,11 @@
 
 using namespace std;
 
-PlayerManager::PlayerManager() {
-    players.emplace_back(1);
-    players.emplace_back(2);
+PlayerManager::PlayerManager(int n) {
+    //map = Map(Obstacles(n));
+    for (int i = 0; i < n; i++) {
+        players.emplace_back(i + 1);
+    }
     win = false;
     turn = 0;
     p1Turn = true;

@@ -7,7 +7,7 @@
 
 int System::randomSeed = static_cast<int>(random_device{}());
 
-System::System() : seed(randomSeed), obstacles(defaultNumObstacles, seed), map(obstacles.getObstacles()) {
+System::System() : seed(randomSeed), obstacles(defaultNumObstacles, seed), map(obstacles.getObstacles()), players(2) {
 }
 
 void System::printMap() const {

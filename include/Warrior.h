@@ -10,7 +10,7 @@
 
 class Warrior : public Character {
 private:
-    double sheildDamageReduction;
+    double shieldDamageReduction;
     bool shieldActiveFlag;
 public:
     Warrior(int playerID);

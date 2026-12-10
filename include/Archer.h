@@ -15,9 +15,10 @@ using namespace std;
 class Archer : public Character {
 private:
     int specialDamage;
+    int powerShotCooldown;
 public:
     Archer(int playerID);
-    void attack(const Map &map, const vector<Player> &players) override;
+    void attack(const Map& map, const vector<Player> &players) override;
     void specialAbility(const Map &grid, vector<Player> &players) override;
 };
 

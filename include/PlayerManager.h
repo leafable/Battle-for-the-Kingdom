@@ -14,7 +14,7 @@ class Map;
 
 class PlayerManager {
     public:
-    PlayerManager();
+    PlayerManager(int n);
 
     void displayMoveMenu(Player& player, Map& map);
 
@@ -42,6 +42,12 @@ class PlayerManager {
 
     void transferMenu(Player &player);
 
+    bool upDownMoves(Character &c, Point t);
+
+    bool transferItem(Character &c, Point t);
+
+    void transferMenu(Player &player);
+
     void attack(Player &player, int n);
 
 
@@ -60,6 +66,7 @@ class PlayerManager {
     const std::vector<Player>& getPlayers() const;
 
     private:
+    // Map& map;
     std::vector<Player> players;
     // Player p1;
     // Player p2;
