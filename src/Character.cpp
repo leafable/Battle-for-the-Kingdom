@@ -12,6 +12,7 @@
 #include "OutOfBoundsException.h"
 #include "Player.h"
 #include "Warrior.h"
+#include "Inventory.h"
 
 Character::Character(const string &type, const int damage, const int range, const int maxHealth, const int maxMovement, const int playerID) : type(type), damage(damage), range(range), maxHealth(maxHealth), currentHealth(maxHealth), maxMovement(maxMovement), playerID(playerID), alive(true), defenseFlag(false), defenseMultiplier(.75) {
 }
@@ -89,12 +90,12 @@ void Character::hurt(const int dmg) {
     }
 }
 
-vector<Item> Character::getInventory() {
+Inventory Character::getInventory() {
     return inventory;
 }
 
-void Character::addInventory(Item item) {
-    inventory.push_back(item);
+void Character::addInventory(const Item &item) {
+    inventory.itemsPush(item);
 }
 
 char Character::getDirection(const Map& map){

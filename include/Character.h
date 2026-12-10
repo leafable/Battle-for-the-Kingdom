@@ -8,7 +8,6 @@
 #include <iostream>
 #include <memory>
 #include <vector>
-
 #include "Inventory.h"
 #include "Point.h"
 
@@ -45,7 +44,7 @@ protected:
     // vector<unique_ptr<Character>> characters;
     bool defenseFlag;
     double defenseMultiplier;
-    Inventory inventory;
+    Inventory inventory{};
 
 public:
     Character(const string &type, int damage, int range, int maxHealth, int maxMovement, int playerID);
@@ -67,16 +66,12 @@ public:
     int getPlayerId() const;
     void hurt(int dmg);
     char getDirection(const Map& map);
-    vector<Item> getInventory();
-    void addInventory(Item item);
+
+    Inventory getInventory();
+    void addInventory(const Item &item);
     bool isArcher(Character* character);
     bool isMage(Character* character);
     bool isWarrior(Character* character);
-
-    Inventory getInventory();
-
-//    void addInventory(Item item);
-
     // const vector<unique_ptr<Character>> &getCharacters() const;
     // void addCharacter(unique_ptr<Character> character);
 };
