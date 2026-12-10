@@ -145,7 +145,7 @@ int Character::getPlayerId() const {
 }
 
 void Character::hurt(const int dmg) {
-    cout << "Your power shot hit Player " << getPlayerId() << "'s " << getType() << " and dealt " << dmg << " damage!" << endl;
+    cout << "Your attack hit Player " << getPlayerId() << "'s " << getType() << " and dealt " << dmg << " damage!" << endl;
     setCurrentHealth(getCurrentHealth() - dmg > 0 ? getCurrentHealth() - dmg : 0);
     if (getCurrentHealth() == 0) {
         cout << "Player " << getPlayerId() << "'s " << getType() << " has been eliminated!" << endl;
@@ -160,3 +160,27 @@ Inventory Character::getInventory() {
 // void Character::addInventory(Item item) {
 //     inventory.push_back(item);
 // }
+
+char Character::getDirection(const Map& map){
+    cout << endl << "   ^" << endl << "    W" << endl << "< A   D >" << endl << "    S" << endl << "    v" << endl;
+
+    bool flag{};
+    char direction{};
+    do {
+        if (!cin || flag) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Error: Invalid direction!" << endl;
+        }
+
+        cout << "Direction: ";
+        cin >> direction;
+        direction = static_cast<char>(toupper(direction));
+
+        if (direction != 'W' && direction != 'A' && direction != 'S' && direction != 'D') {
+            flag = true;
+        }
+
+    } while (!cin || flag);
+    return direction;
+}

@@ -25,26 +25,27 @@ Archer::Archer(const int playerID) {
 
 void Archer::attack(const Map& map, const vector<Player> &players) {
     // Prints the directions
-    cout << endl << "   ^" << endl << "    W" << endl << "< A   D >" << endl << "    S" << endl << "    v" << endl;
+    // cout << endl << "   ^" << endl << "    W" << endl << "< A   D >" << endl << "    S" << endl << "    v" << endl;
 
-    bool flag{};
-    char direction{};
-    do {
-        if (!cin || flag) {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "Error: Invalid direction!" << endl;
-        }
+    // bool flag{};
+    // char direction{};
+    // do {
+    //     if (!cin || flag) {
+    //         cin.clear();
+    //         cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    //         cout << "Error: Invalid direction!" << endl;
+    //     }
 
-        cout << "Direction: ";
-        cin >> direction;
-        direction = static_cast<char>(toupper(direction));
+    //     cout << "Direction: ";
+    //     cin >> direction;
+    //     direction = static_cast<char>(toupper(direction));
 
-        if (direction != 'W' && direction != 'A' && direction != 'S' && direction != 'D') {
-            flag = true;
-        }
+    //     if (direction != 'W' && direction != 'A' && direction != 'S' && direction != 'D') {
+    //         flag = true;
+    //     }
 
-    } while (!cin || flag);
+    // } while (!cin || flag);
+    char direction = getDirection(map);
 
     // W = {0, 1}, A = {-1, 0}, S = {0, -1}, D = {1, 0}
     Point increment = {direction == 'A' || direction == 'D' ? (direction == 'A' ? -1 : 1) : 0,

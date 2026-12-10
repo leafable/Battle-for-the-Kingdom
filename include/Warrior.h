@@ -10,11 +10,14 @@
 
 class Warrior : public Character {
 private:
-
+    double sheildDamageReduction;
+    bool shieldActiveFlag;
 public:
     Warrior(int playerID);
     void attack(const Map &map, const vector<Player> &players) override;
     void specialAbility(const Map &map, vector<Player> &players) override;
+    void turnOffShield();
+    double getShieldDamageReduction();
 };
 
 
