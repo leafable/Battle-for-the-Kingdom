@@ -14,5 +14,10 @@ public:
     OutOfBoundsException(const string &message) : runtime_error(message) {}
 };
 
+class MaxInventoryException : public runtime_error {
+public:
+    MaxInventoryException() : runtime_error("Inventory is full!") {}
+};
+
 
 #endif //BATTLE_FOR_THE_KINGDOM_EXCEPTIONS_H

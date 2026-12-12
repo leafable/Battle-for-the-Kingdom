@@ -23,10 +23,16 @@ int Player::getId() const {
     return id;
 }
 
-void Player::incrementTurn() {
-    turn++;
+const vector<unique_ptr<Character>> &Player::getCharacters() const {
+    return c;
 }
 
-const std::vector<std::unique_ptr<Character>> &Player::getCharacters() const {
-    return c;
+void Player::eliminateCharacter(const Point &coords) {
+    for (int index = 0; const auto& it : c) {
+        if (it->getCoords() == coords) {
+            c.erase(c.begin() + index);
+            return;
+        }
+        index++;
+    }
 }

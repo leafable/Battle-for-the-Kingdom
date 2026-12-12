@@ -9,12 +9,12 @@
 #include "Archer.h"
 #include "Mage.h"
 #include "Map.h"
-#include "OutOfBoundsException.h"
+#include "Exceptions.h"
 #include "Player.h"
 #include "Warrior.h"
 #include "Inventory.h"
 
-Character::Character(const string &type, const int damage, const int range, const int maxHealth, const int maxMovement, const int playerID) : type(type), damage(damage), range(range), maxHealth(maxHealth), currentHealth(maxHealth), maxMovement(maxMovement), playerID(playerID), alive(true), defenseFlag(false), defenseMultiplier(.75) {
+Character::Character(const string &type, const int damage, const int range, const int maxHealth, const int maxMovement, const int numPotions, const int playerID) : type(type), damage(damage), range(range), maxHealth(maxHealth), currentHealth(maxHealth), maxMovement(maxMovement), numPotions(numPotions), playerID(playerID), defenseFlag(false), defenseMultiplier(.75) {
 }
 
 Point Character::getCoords() const {
@@ -45,14 +45,14 @@ int Character::getDamage() const {
     return damage;
 }
 
-bool Character::getAlive() const {
-    return alive;
-}
+// bool Character::getAlive() const {
+//     return alive;
+// }
 
 void Character::setCurrentHealth(const int newCurrentHealth) {
     if (newCurrentHealth <= 0) {
         currentHealth = 0;
-        alive = false;
+        // alive = false;
     } else if (newCurrentHealth >= maxHealth) {
         currentHealth = maxHealth;
     } else {
@@ -64,7 +64,7 @@ void Character::setMaxHealth(const int newMaxHealth) {
     if (newMaxHealth <= 0) {
         maxHealth = 0;
         currentHealth = 0;
-        alive = false;
+        // alive = false;
     } else if (newMaxHealth < currentHealth) {
         maxHealth = newMaxHealth;
         currentHealth = newMaxHealth;
@@ -73,40 +73,54 @@ void Character::setMaxHealth(const int newMaxHealth) {
     }
 }
 
-void Character::defend() {
+bool Character::defend() {
+    if (defenseFlag) {
+        cout << "Defense is already active!" << endl << endl;
+        return true;
+    }
+    if (getShieldFlag()) {
+        cout << "Shield is already active!" << endl << endl;
+        return true;
+    }
     defenseFlag = true;
+    return false;
 }
 
 int Character::getPlayerId() const {
     return playerID;
 }
 
-void Character::hurt(const int dmg) {
+void Character::hurt(int dmg, Player &player) {
+    if (defenseFlag) {
+        dmg *= defenseMultiplier;
+        defenseFlag = false;
+    }
     cout << "Your attack hit Player " << getPlayerId() << "'s " << getType() << " and dealt " << dmg << " damage!" << endl;
     setCurrentHealth(getCurrentHealth() - dmg > 0 ? getCurrentHealth() - dmg : 0);
-    if (getCurrentHealth() == 0) {
+    if (getCurrentHealth() <= 0) {
         cout << "Player " << getPlayerId() << "'s " << getType() << " has been eliminated!" << endl;
-        setAlive(false);
+        // setAlive(false);
+        player.eliminateCharacter(getCoords());
     }
+    cout << endl;
 }
 
-Inventory Character::getInventory() {
+Inventory &Character::getInventory() {
     return inventory;
 }
 
-void Character::addInventory(const Item &item) {
-    inventory.itemsPush(item);
-}
+// void Character::addInventory(const Item &item) {
+//     inventory.itemsPush(item);
+// }
 
-char Character::getDirection(const Map& map){
-    cout << endl << "   ^" << endl << "    W" << endl << "< A   D >" << endl << "    S" << endl << "    v" << endl;
-
+Point Character::getDirection() {
     bool flag{};
     char direction{};
     do {
         if (!cin || flag) {
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            flag = false;
             cout << "Error: Invalid direction!" << endl;
         }
 
@@ -119,39 +133,29 @@ char Character::getDirection(const Map& map){
         }
 
     } while (!cin || flag);
-    return direction;
+
+    // W = {0, 1}, A = {-1, 0}, S = {0, -1}, D = {1, 0}
+    const Point increment = {direction == 'A' || direction == 'D' ? (direction == 'A' ? -1 : 1) : 0,
+        direction == 'W' || direction == 'S' ? (direction == 'S' ? 1 : -1) : 0};
+
+    return increment;
 }
 
-void Character::setAlive(bool alive) {
-    this->alive = alive;
+void Character::disableDefense() {
+    defenseFlag = false;
 }
 
-bool Character::isArcher(Character* character) {
-    const Character* temp = dynamic_cast<Archer*>(character);
+void Character::decrementCooldowns() {
 
-    if (temp == nullptr) {
-        return false;
-    }
-    return true;
 }
 
-bool Character::isMage(Character* character) {
-    const Character* temp = dynamic_cast<Mage*>(character);
-
-    if (temp == nullptr) {
-        return false;
-    }
-    return true;
+bool Character::getShieldFlag() const {
+    return false;
 }
 
-bool Character::isWarrior(Character* character) {
-    const Character* temp = dynamic_cast<Warrior*>(character);
-
-    if (temp == nullptr) {
-        return false;
-    }
-    return true;
-}
+// void Character::setAlive(bool alive) {
+//     this->alive = alive;
+// }
 
 // double Character::getDefense(){
 //     return defense;

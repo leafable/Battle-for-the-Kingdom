@@ -20,13 +20,12 @@ private:
     Obstacles obstacles;
     Map map;
     PlayerManager players;
-
-    void printMap() const;
 public:
     System();
     void runProcess();
-    int getSelection(int min, int max);
-    int getSelection(int min, int max, const string &text, const string &error);
+    void printMap();
+    static int getSelection(int min, int max);
+    static int getSelection(int min, int max, const string &text, const string &error);
 };
 
 

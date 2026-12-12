@@ -37,7 +37,7 @@ protected:
     // Used to determine if the character is alive, if the character is dead
     // then this will stop the character from receiving healing and coming back
     // from the dead
-    bool alive;
+    // bool alive;
     // Who the character belongs to
     int playerID;
     // // Vector of characters
@@ -45,9 +45,10 @@ protected:
     bool defenseFlag;
     double defenseMultiplier;
     Inventory inventory{};
+    int numPotions;
 
 public:
-    Character(const string &type, int damage, int range, int maxHealth, int maxMovement, int playerID);
+    Character(const string &type, int damage, int range, int maxHealth, int maxMovement, int numPotions, int playerID);
     virtual ~Character() = default;
     Point getCoords() const;
     void setCoords(const Point &coords);
@@ -58,20 +59,21 @@ public:
     int getMaxHealth() const;
     void setMaxHealth(int newMaxHealth);
     int getDamage() const;
-    bool getAlive() const;
-    void setAlive(bool alive);
-    virtual void attack(const Map& map, const vector<Player> &players) = 0;
-    virtual void specialAbility(const Map &grid, vector<Player> &players) = 0;
-    void defend();
+    // bool getAlive() const;
+    // void setAlive(bool alive);
+    virtual void attack(const Map& map, vector<Player> &players) = 0;
+    virtual bool specialAbility(const Map &grid, vector<Player> &players) = 0;
+    bool defend();
     int getPlayerId() const;
-    void hurt(int dmg);
-    char getDirection(const Map& map);
-
-    Inventory getInventory();
-    void addInventory(const Item &item);
-    bool isArcher(Character* character);
-    bool isMage(Character* character);
-    bool isWarrior(Character* character);
+    virtual void hurt(int dmg, Player &player);
+    static Point getDirection();
+    virtual void disableDefense();
+    virtual void decrementCooldowns();
+    Inventory &getInventory();
+    virtual bool isArcher() const = 0;
+    virtual bool isMage() const = 0;
+    virtual bool isWarrior() const = 0;
+    virtual bool getShieldFlag() const;
     // const vector<unique_ptr<Character>> &getCharacters() const;
     // void addCharacter(unique_ptr<Character> character);
 };
