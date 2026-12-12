@@ -22,10 +22,11 @@ using namespace std;
 class Obstacles {
 private:
     vector<Point> obstacles;
-public:
-    Obstacles(int numObstacles, mt19937& seed);
     bool isDuplicate(const Point& obstacle2) const;
     bool isDiagonal(const Point& obstacle2) const;
+
+public:
+    Obstacles(int numObstacles, mt19937& seed);
     const vector<Point>& getObstacles() const;
 };
 

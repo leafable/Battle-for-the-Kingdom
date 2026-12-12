@@ -14,8 +14,6 @@ add_executable(Battle_for_the_Kingdom
         include/Character.h
         src/Inventory.cpp
         include/Inventory.h
-        src/Item.cpp
-        include/Item.h
         src/Mage.cpp
         include/Mage.h
         src/Map.cpp
@@ -31,4 +29,4 @@ add_executable(Battle_for_the_Kingdom
         src/System.cpp
         include/System.h
         include/Point.h
-        include/OutOfBoundsException.h)
+        include/Exceptions.h)

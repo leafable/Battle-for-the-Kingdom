@@ -21,10 +21,8 @@ private:
     int size;
 public:
     Map(const vector<Point>& obstacles);
-    string getMapStr(const vector<Player> &players) const;
-
+    vector<string> getMapStr(const vector<Player> &players) const;
     vector<vector<char>> getMap(const vector<Player> &players) const;
-
     int getMapSize() const;
 };
 

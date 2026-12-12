@@ -9,7 +9,7 @@
 Obstacles::Obstacles(const int numObstacles, mt19937& seed) {
     constexpr int maxAttempts = 100;
     int attempts = 0;
-    do {
+    while (obstacles.size() < numObstacles && attempts < maxAttempts) {
         Point candidate{};
         uniform_int_distribution<int> coordX(1, 6);
         uniform_int_distribution<int> coordY(1, 6);
@@ -20,7 +20,7 @@ Obstacles::Obstacles(const int numObstacles, mt19937& seed) {
             attempts = 0;
         }
         attempts++;
-    } while (obstacles.size() < numObstacles && attempts < maxAttempts);
+    }
 }
 
 bool Obstacles::isDuplicate(const Point& obstacle2) const {

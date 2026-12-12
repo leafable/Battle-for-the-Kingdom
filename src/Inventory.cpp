@@ -7,46 +7,36 @@
 #include "Player.h"
 #include "Character.h"
 
-Inventory::Inventory(std::string n) {
-    if (n == "Archer" || n == "Warrior") {
-        items = std::vector<Item>();
-        items.emplace_back();
-        index = 1;
-    }
-    else if (n == "Mage") {
-        items = std::vector<Item>();
-        index = 0;
-    }
+void Inventory::itemsPush(unique_ptr<Item> item) {
+    items.push_back(std::move(item));
 }
 
-void Inventory::itemsPush(Item item) {
-    items.push_back(item);
-}
-
-void Inventory::transfer(vector<Inventory> recipient) {
+void Inventory::transfer(Inventory &recipient, const int index) {
 
     //Moving the object
-    recipient.push_back(std::move(this[index-1]));
+    recipient.itemsPush(std::move(this->getItems()[index]));
 
     //Erasing the location in the vector
-    this->items.erase(this->items.begin() + (index-1));
+    this->items.erase(items.begin() + index);
 }
 
-void Inventory::useItem(Character& c) {
+void Inventory::useItem(Character& c, const int i) {
     if (!items.empty()) {
-        items.pop_back();
-        c.setCurrentHealth(c.getCurrentHealth()+30);
+        if (items[i]->isPotion()) {
+            c.setCurrentHealth(c.getCurrentHealth() + items[i]->getHealAmount());
+            items.erase(items.begin() + i);
+        }
     }
     else {
-        cout << "Inventory is empty!" << endl;
+        cout << "Inventory is empty!" << endl << endl;
     }
 }
 
-string Inventory::getName(Item i){
-    return i.getName();
-}
+// string Inventory::getName(Item i){
+//     return i.getName();
+// }
 
-vector<Item> Inventory::getItems() {
+vector<unique_ptr<Item>> &Inventory::getItems() {
     return items;
 }
 
