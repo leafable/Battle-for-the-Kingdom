@@ -37,7 +37,7 @@ The application initializes a two-player game, with each player having three cha
 ### Once the .exe is created, click on the .exe file to begin the program.
 
 ## Data Storage: 
-## No data is stored or loaded when running this program. When you close the program, the data is erased, and running it again resets everything.
+### No data is stored or loaded when running this program. When you close the program, the data is erased, and running it again resets everything.
 
 ## Known Limitations: 
 ### Important limitations or unfinished functionality.
