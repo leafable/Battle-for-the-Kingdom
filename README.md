@@ -41,4 +41,3 @@ Data is not stored for this program. Once the program closes the data is erased 
 # Known Limitations: 
     Important limitations or unfinished functionality.
 - There is only one item type available for inventory.
-- 
